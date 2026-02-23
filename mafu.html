@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAFU ULTIMATE REMOTE - FULL 432 EMOTES</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* সাইবারপাঙ্ক আলটিমেট স্টাইল */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #00ffff; --secondary: #ff00ff; --dark: #050505;
+            --card-bg: rgba(15, 15, 25, 0.98); --border: rgba(0, 255, 255, 0.4);
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #000; color: #fff; min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* জয়েন লক পপআপ */
+        #lockOverlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95); z-index: 9999;
+            display: flex; justify-content: center; align-items: center;
+            backdrop-filter: blur(15px);
+        }
+        .lock-card {
+            background: var(--card-bg); border: 2px solid var(--primary);
+            padding: 30px; border-radius: 20px; text-align: center; max-width: 450px;
+            box-shadow: 0 0 30px var(--primary);
+        }
+
+        .dashboard { display: none; max-width: 1400px; margin: 0 auto; padding: 20px; }
+
+        .main-layout { display: grid; grid-template-columns: 380px 1fr; gap: 20px; }
+
+        /* প্যানেল স্টাইল */
+        .control-panel {
+            background: var(--card-bg); border: 1px solid var(--border);
+            padding: 20px; border-radius: 15px; position: sticky; top: 20px; height: fit-content;
+        }
+
+        .input-box {
+            width: 100%; padding: 12px; background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border); border-radius: 8px; color: #fff; margin-bottom: 12px;
+            outline: none;
+        }
+        .input-box:focus { border-color: var(--secondary); }
+
+        .slot-grid { display: flex; gap: 8px; margin: 15px 0; justify-content: center; }
+        .slot {
+            width: 55px; height: 55px; border: 2px dashed var(--primary);
+            border-radius: 10px; display: flex; align-items: center; justify-content: center; 
+            cursor: pointer; overflow: hidden; transition: 0.3s;
+        }
+        .slot img { width: 100%; height: 100%; object-fit: cover; }
+
+        .btn {
+            width: 100%; padding: 15px; border-radius: 10px; border: none;
+            font-weight: bold; cursor: pointer; text-transform: uppercase; margin-bottom: 10px;
+            transition: 0.3s;
+        }
+        .btn-tg { background: #0088cc; color: white; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .btn-exec { background: linear-gradient(45deg, var(--primary), var(--secondary)); color: #000; }
+        .btn:hover { opacity: 0.8; transform: translateY(-2px); }
+
+        /* ইমোট লিস্ট */
+        .emote-container {
+            background: var(--card-bg); border: 1px solid var(--border);
+            padding: 20px; border-radius: 15px;
+        }
+        .emote-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            gap: 15px; max-height: 80vh; overflow-y: auto; padding-right: 10px;
+        }
+        .emote-item {
+            background: rgba(255,255,255,0.03); border-radius: 8px; padding: 10px;
+            text-align: center; cursor: pointer; border: 1px solid transparent; transition: 0.2s;
+        }
+        .emote-item:hover { border-color: var(--primary); background: rgba(0, 255, 255, 0.05); }
+        .emote-item img { width: 70px; height: 70px; object-fit: contain; margin-bottom: 5px; }
+        .emote-id { font-size: 10px; color: var(--primary); font-family: monospace; }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+
+        @media (max-width: 900px) { 
+            .main-layout { grid-template-columns: 1fr; }
+            .control-panel { position: relative; top: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="lockOverlay">
+    <div class="lock-card">
+        <h1 style="color: var(--primary); margin-bottom: 10px; font-size: 2rem;">ACCESS DENIED</h1>
+        <p style="margin-bottom: 20px; font-size: 14px; opacity: 0.8;">এই প্যানেলটি ব্যবহার করতে নিচের চ্যানেল ও গ্রুপে জয়েন থাকা বাধ্যতামূলক।</p>
+        <a href="https://t.me/mahfuj_offcial" target="_blank" class="btn btn-tg"><i class="fab fa-telegram"></i> JOIN CHANNEL</a>
+        <a href="https://t.me/ff_tcp_likes_bot" target="_blank" class="btn btn-tg"><i class="fab fa-telegram"></i> JOIN GROUP</a>
+        <button class="btn btn-exec" onclick="verifyJoin()">আমি জয়েন করেছি - প্রবেশ করুন</button>
+    </div>
+</div>
+
+<div class="dashboard" id="dash">
+    <header style="text-align: center; margin-bottom: 30px;">
+        <h1 style="letter-spacing: 5px; color: var(--primary); text-shadow: 0 0 10px var(--primary);">MAFU REMOTE CONTROL</h1>
+        <p style="color: var(--secondary); font-size: 14px; font-weight: bold;">432 ULTIMATE EMOTES CONNECTED</p>
+    </header>
+
+    <div class="main-layout">
+        <div class="control-panel">
+            <label style="color: var(--primary); font-size: 11px; font-weight: bold;">TEAM CODE (Required)</label>
+            <input type="number" id="tc" class="input-box" placeholder="Enter Team Code...">
+            
+            <label style="color: var(--primary); font-size: 11px; font-weight: bold;">PLAYER UIDS (Optional)</label>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                <input type="text" id="u1" class="input-box" placeholder="UID 1">
+                <input type="text" id="u2" class="input-box" placeholder="UID 2">
+                <input type="text" id="u3" class="input-box" placeholder="UID 3">
+                <input type="text" id="u4" class="input-box" placeholder="UID 4">
+                <input type="text" id="u5" class="input-box" placeholder="UID 5">
+                <input type="text" id="u6" class="input-box" placeholder="UID 6">
+            </div>
+
+            <p style="font-size: 11px; color: #888; text-align: center;">Selected Emote Slots (Click to remove)</p>
+            <div class="slot-grid" id="slots">
+                <div class="slot" onclick="removeEmote(0)">1</div>
+                <div class="slot" onclick="removeEmote(1)">2</div>
+                <div class="slot" onclick="removeEmote(2)">3</div>
+                <div class="slot" onclick="removeEmote(3)">4</div>
+                <div class="slot" onclick="removeEmote(4)">5</div>
+            </div>
+
+            <button class="btn btn-exec" onclick="fire(5)">🚀 Execute 5 Players</button>
+            <button class="btn btn-exec" style="filter: hue-rotate(270deg);" onclick="fire(6)">🔥 Execute 6 Players</button>
+        </div>
+
+        <div class="emote-container">
+            <div style="position: sticky; top: 0; background: var(--card-bg); padding-bottom: 10px; z-index: 5;">
+                <input type="text" id="find" class="input-box" placeholder="🔍 Search Emote ID..." onkeyup="filter()">
+            </div>
+            <div class="emote-grid" id="gallery">
+                </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const rawIds = [
+        "909000001","909000002","909000003","909000004","909000005","909000006","909000007","909000008","909000009","909000010",
+        "909000011","909000012","909000013","909000014","909000015","909000016","909000017","909000018","909000019","909000020",
+        "909000021","909000022","909000023","909000024","909000025","909000026","909000027","909000028","909000029","909000031",
+        "909000032","909000033","909000034","909000035","909000036","909000037","909000038","909000039","909000040","909000041",
+        "909000042","909000043","909000044","909000045","909000046","909000047","909000048","909000049","909000051","909000052",
+        "909000053","909000054","909000055","909000056","909000057","909000058","909000059","909000060","909000061","909000062",
+        "909000063","909000064","909000065","909000066","909000067","909000068","909000069","909000070","909000071","909000072",
+        "909000073","909000074","909000075","909000076","909000077","909000078","909000079","909000080","909000081","909000082",
+        "909000083","909000084","909000085","909000086","909000087","909000088","909000089","909000090","909000091","909000092",
+        "909000093","909000094","909000095","909000096","909000097","909000108","909000121","909000122","909000123","909000124",
+        "909000125","909000126","909000127","909000128","909000129","909000130","909000131","909000132","909000133","909000134",
+        "909000135","909000136","909000137","909000138","909000139","909000140","909000141","909000142","909000144","909000145",
+        "909000150","909033001","909033002","909033003","909033004","909033005","909033006","909033007","909033008","909033009",
+        "909033010","909034001","909034002","909034003","909034004","909034005","909034006","909034007","909034008","909034009",
+        "909034010","909034011","909034012","909034013","909034014","909035001","909035005","909035006","909035007","909035008",
+        "909035009","909035010","909035011","909035012","909035013","909035014","909035015","909036001","909036002","909036003",
+        "909036004","909036005","909036006","909036008","909036009","909036010","909036011","909036012","909036014","909037001",
+        "909037002","909037003","909037004","909037005","909037006","909037007","909037008","909037009","909037010","909037011",
+        "909037012","909038001","909038003","909038004","909038005","909038006","909038008","909038009","909038010","909038011",
+        "909038012","909038013","909039001","909039002","909039003","909039004","909039005","909039006","909039007","909039008",
+        "909039009","909039010","909039011","909039012","909039013","909039014","909040001","909040002","909040003","909040004",
+        "909040005","909040006","909040008","909040009","909040010","909040011","909040012","909040013","909041001","909041002",
+        "909041003","909041004","909041005","909041006","909041007","909041008","909041009","909041010","909041011","909041012",
+        "909041013","909041014","909041015","909042001","909042002","909042003","909042004","909042005","909042006","909042007",
+        "909042008","909042009","909042011","909042012","909042016","909042017","909042018","909043001","909043002","909043003",
+        "909043004","909043005","909043006","909043007","909043008","909043009","909044001","909044002","909044003","909044004",
+        "909044005","909044007","909044008","909044009","909044010","909044011","909044012","909044015","909044016","909045001",
+        "909045002","909045003","909045004","909045005","909045006","909045007","909045008","909045009","909045010","909045011",
+        "909045015","909045016","909045017","909046001","909046002","909046003","909046006","909046007","909046008","909046009",
+        "909046010","909046011","909046012","909046013","909046014","909046015","909046016","909046017","909047001","909047004",
+        "909047005","909047006","909047007","909047008","909047009","909047010","909047011","909047012","909047013","909047015",
+        "909047016","909047017","909047018","909047019","909048002","909048003","909048004","909048005","909048006","909048007",
+        "909048008","909048010","909048011","909048012","909048013","909048014","909048015","909048016","909048017","909048018",
+        "909049001","909049002","909049003","909049004","909049005","909049006","909049007","909049009","909049010","909049011",
+        "909049012","909049013","909049014","909049015","909049016","909049017","909049018","909049019","909049020","909049021",
+        "909050002","909050004","909050005","909050006","909050008","909050009","909050010","909050011","909050012","909050013",
+        "909050014","909050015","909050016","909050017","909050018","909050019","909050020","909050021","909050026","909050027",
+        "909050028","909050029","909050030","909051001","909051002","909051003","909051004","909051005","909051006","909051007",
+        "909051008","909051009","909051010","909051011","909051012","909051013","909051014","909051015","909051016","909051017","909051018"
+    ];
+
+    let selectedList = [null, null, null, null, null];
+
+    function verifyJoin() {
+        document.getElementById('lockOverlay').style.display = 'none';
+        document.getElementById('dash').style.display = 'block';
+        loadEmotes();
+    }
+
+    function loadEmotes() {
+        const gal = document.getElementById('gallery');
+        gal.innerHTML = ''; // Clear existing
+        rawIds.forEach(id => {
+            const div = document.createElement('div');
+            div.className = 'emote-item';
+            div.onclick = () => select(id);
+            div.innerHTML = `
+                <img src="https://mafu-emote-api-by-mg24-gamer.onrender.com/emote_pngs/${id}.png" 
+                     onerror="this.src='https://via.placeholder.com/70x70?text=No+Img'" 
+                     loading="lazy">
+                <span class="emote-id">${id}</span>
+            `;
+            gal.appendChild(div);
+        });
+    }
+
+    function select(id) {
+        const emptyIndex = selectedList.indexOf(null);
+        if(emptyIndex !== -1) {
+            selectedList[emptyIndex] = id;
+            updateSlots();
+        } else {
+            alert("সব স্লট পূর্ণ! একটি রিমুভ করুন।");
+        }
+    }
+
+    function removeEmote(i) {
+        selectedList[i] = null;
+        updateSlots();
+    }
+
+    function updateSlots() {
+        const slots = document.getElementById('slots').children;
+        selectedList.forEach((id, i) => {
+            if(id) {
+                slots[i].innerHTML = `<img src="https://mafu-emote-api-by-mg24-gamer.onrender.com/emote_pngs/${id}.png">`;
+                slots[i].style.border = "2px solid var(--secondary)";
+            } else {
+                slots[i].innerHTML = i + 1;
+                slots[i].style.border = "2px dashed var(--primary)";
+            }
+        });
+    }
+
+    function fire(playerCount) {
+        const tcVal = document.getElementById('tc').value;
+        if(!tcVal) return alert("দয়া করে Team Code দিন!");
+        if(!selectedList[0]) return alert("অন্তত ১টি ইমোট সিলেক্ট করুন!");
+
+        // Construct base parameters
+        let params = new URLSearchParams();
+        params.append('tc', tcVal);
+        params.append('emote_id', selectedList[0]);
+
+        // Add UIDs
+        for(let i=1; i<=playerCount; i++) {
+            let uid = document.getElementById('u'+i).value;
+            if(uid) params.append(`uid${i}`, uid);
+        }
+
+        // Add Additional Emotes
+        selectedList.forEach((id, index) => {
+            if(id && index > 0) {
+                params.append(`emote${index+1}`, id);
+            }
+        });
+
+        const finalUrl = `https://mafu-emote-api-by-mg24-gamer.onrender.com/${playerCount}?${params.toString()}`;
+        window.open(finalUrl, '_blank');
+    }
+
+    function filter() {
+        const val = document.getElementById('find').value.toLowerCase();
+        const items = document.querySelectorAll('.emote-item');
+        items.forEach(item => {
+            const id = item.querySelector('.emote-id').innerText;
+            item.style.display = id.includes(val) ? "block" : "none";
+        });
+    }
+</script>
+
+</body>
+</html>
